@@ -1,0 +1,96 @@
+\newpage
+
+\section{Jak kryptoměny fungují?}
+\subsection{Decentralizace}
+    Už víme, že jedna z hlavních předností Bitcoinu je decentralizace. Co se pod tím dá ale představit a jak přesně se liší od tradičních platebních systémů? Představte si, že si chcetet otevřít své internetové bankovnictí a podívat se, kolik máte momentálně peněz na účtě. Co se stane v pozadí, je, že váš počítač pošle požadavek na server vaší banky, na kterém jsou uloženy informace o vašem účtě včetně vašich peněz. Tyto informace pak server pošle zpět vašemu počítači, a vy si je tak můžete zobrazit. Podobně by to fungovalo, kdybyste např. chtěli někomu poslat peníze. Váš počítač pošle požadavek na server banky a řekne mu, že chcete z vašeho účtu poslat danou sumu na účet někoho jiného. Server následně odečte sumu z vašeho účtu a přičte ji na účet osoby, které jste peníze posílali. Počítače v těchto systémech tedy komunikují pouze prostřednictvím centrálního serveru banky, jenž se stará o ukládání dat o uživatelích a o procesy, jako jsou např. transakce.
+    
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.6]{P2P_vs_server.png}
+    \caption[\url{https://www.researchgate.net/figure/Server-based-network-vs-Peer-to-Peer-network-Digital-Impact-Labs-2017\_fig1\_344233205}]{Centralizovaná vs decentralizovaná síť}
+\end{figure}
+
+    Bitcoin je ale decentralizovaný, a žádný centrální server tak nemá. Počítače v Bitcoinové síti proto musí komunikovat přímo mezi sebou bez prostřednictví centrálního serveru. Této síťové architektuře se také říká P2P (peer-to-peer). Odstraněním prostředníka nám ale vzniká jeden velký problém. Kde budou ukládány všechny informace o tom, kdo má kolik peněz, a kdo se bude starat o procesy, jako jsou např. transakce? Odpověd je poměrně jednoduchá. Všichni. Každý počítač v Bitcoinové síti bude mít uloženou jakousi účetní knihu, která bude zaznamenávat transakce celé sítě a pomocí které bude každý moci vědět, kdo má kolik peněz. Této účetní knize se mimo jiné říká blockchain.
+
+\subsection{Transakce}
+    Základním poznatkem je, že samotné bitcoiny v podstatě neexistují. Existují pouze záznamy o provedených transakcích a zůstatcích na bitcoinových adresách v blockchainu. K odeslání bitcoinů tedy potřebujete pouze dvě informace - veřejnou adresu příjemce a svůj privátní klíč. Bitcoinovou adresu si představte jako číslo vašeho bankovního účtu, zatímco privátní klíč je něco jako heslo, kterým potvrdíte, že jste skutečně vlastníkem dané adresy.
+
+    Provedení platby spočívá v zadání požadované částky (v bitcoinech nebo jiné měně) a adresy příjemce do peněženky. Peněženka následně vytvoří bitcoinovou transakci, podepíše ji privátním klíčem a odesílá podepsanou transakci dalším počítačům v bitcoinové síti. Podepsaná transakce neobsahuje privátní klíč, ale pouze jeho "otisk" ve formě kryptografického podpisu, který je platný pouze pro konkrétní transakci, což zabraňuje zneužití k odcizení bitcoinů. Každý v síti je informován o všech transakcích a každá správně podepsaná transakce se šíří distribuovanými uzly. \cite{alzaTransakce}
+
+    \subsubsection{Digitální podpis}
+    Už zde párkrát něco zaznělo o privátních klíčích a podepisování transakcí. Jak však fungují a proč jsou tak důležité?
+
+    Kdyby toto zabezpečení neexistovalo, kdokoliv by mohl odesílat Bitcoiny z jakékoliv Bitcoinové adresy bez toho, aby byl jejím vlastníkem, a ostatní počítače by si nemohly vůbec nijak ověřit, že je skutečně vlastníkem adresy, ze které jsou Bitcoiny odesílány.
+    Proto se ke každé Bitcoinové adrese vážou dva klíče, privátní a veřejný. Privátní klíč by měl znát pouze vlastník dané adresy, zatímco veřejný klíč může znát kdokoliv. Když vytvoříte transakci, provede se na ní řada komplexních kryptografických operací, ke kterým je potřeba právě i váš privátní klíč. Výstup, který z tohoto procesu dostanete, je právě váš digitální podpis. Je také nutno říci, že pro tento proces neexistuje inverzní funkce, která by ho zvládla obrátit, a nikdo tedy nebude schopen získat váš privátní klíč pouze z vašeho podpisu. Podpis transakce je zároveň vždy jiný, takže se nedá pouze zkopírovat a použít vícekrát pro různé transakce. Tento podpis je následně přidán k celé transakci, a ta proto může být odeslána do zbytku Bitcoinové sítě. Počítače, které tuto transakci přijmou, si pak velmi jednoduše můžou ověřit integritu transakce pomocí dalších kryptografických funkcí a vašeho veřejného klíče. Celý tento algoritmus se nazývá ECDSA (Elliptic Curve Digital Signature Algorithm). \cite{digitalSignature}
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.6]{digital_signature.png}
+    \caption[\url{https://www.coincover.com/blog/how-are-bitcoins-traded-and-what-is-a-wallet-signature}]{Digitální podpis}
+    \end{figure}
+
+    Každý, kdo zná váš privátní klíč, je tedy i vlastníkem vašich peněz. Uchování vašeho privátního klíče v soukromí je tedy naprosto nejdůležitějším faktorem zabezpečení vaší peněženky.
+
+    \subsubsection{Generování klíčů}
+    Privátní klíč je vlastně jenom náhodně vybrané číslo od 1 do $2^{256}$. Na způsobu, který si zvolíte pro vygenerování tohoto čísla tedy nezáleží. Měl by ale být nepředvídatelný a nezopakovatelný. Tento proces za vás většinou udělá vaše peněženka, pokud si ale chcete klíč vygenerovat sami pomocí jiného nástroje, velmi dobře si ověřte zda-li algoritmus, který používá, je skutečně kryptograficky bezpečný a zda-li se dá věřit poskytovateli této služby. V přípaďe velké paranoyi je pak nejbezpečnějším způsobem, vzít si tužku a papír a 256krát si hodit mincí. Z privátního klíče se následně vygeneruje i váš veřejný klíč, ze kterého se pak generuje bitcoinová adresa. \cite{digitalSignature}
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.45]{address_generation.png}
+    \caption[\url{https://www.oreilly.com/library/view/mastering-bitcoin/9781491902639/ch04.html}]{Generování klíčů}
+    \end{figure}
+
+    \subsubsection{Jak těžké je uhodnout privátní klíč?}
+    Jak už zde bylo řečeno, privátní klíč je pouze náhodné číslo od 1 do $2^{256}$. Toto číslo je ovšem trochu obtížné pro představu, proto si ho v následujících příkladech zaměníme za číslo $10^{77}$, které je s číslem $2^{256}$ srovnatelné.
+
+    Jedním z identifikátorů klasických kreditních karet je jejich číslo. Toto číslo obsahuje 16 číslicí a každá číslice může nabývat až 10 různých hodnot. Šance, že byste uhádli číslo něčí kreditní karty, je tedy 1 ku $10^{16}$, což je 1 ku 10 000 000 000 000 000 neboli jedna ku deseti kvadriliónům. Toto číslo je sice velké, a jak se nám z praxe ukazuje, je i naprosto dostačující. V porovnání s délkou privátního klíče Bitcoinu je ale stále velmi malé. Pojďme tedy přejít do vyšších měřítek.
+
+    Země obsahuje okolo $10^{50}$ atomů. Kdyby si tedy někdo náhodně vybral nějaký atom na Zemi, šance, že byste uhádli, který to je, by byla asi 1 ku 100 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000 000. Už se sice dostáváme do vyšších čísel, na Bitcoin to ale stále nestačí. \cite{Pritzker76} Asi nejlepším porovnáním tak bude počet atomů v pozorovatelném vesmíru. Tento počet je odhadován asi na $10^{80}$, což s délkou privátního klíče Bitcoinu $10^{77}$ je už poměrně srovnatelné. Šance, že byste uhádli něčí privátní klíč, je tedy asi stejná, jako kdybyste se snažili uhádnout náhodně vybraný atom v pozorovatelném vesmíru. \cite{digitalSignature}
+
+\subsection{Hashování}
+    Hashovací funkce jsou matematické algoritmy, které převedou vstupní data (známá jako klíč) na pevně dlouhý řetězec znaků. Tento výsledek je nazýván hash. Klíč může být libovolně dlouhý, ale hashovací funkce vytvoří vždy stejně dlouhý výstup, což je také jeden z klíčových prvků těchto funckí.
+
+    Hashovací algoritmy jsou často zaměňovány s algoritmy šifrovacími. Mezi těmito dvěma typy algoritmů je ale jeden zásadní rozdíl. Hashovací funkce jsou navrženy tak, aby byly jednosměrné. To znamená, že je obtížné nebo téměř nemožné získat původní vstupní data z hodnoty jejich hashe. Velmi důležitým poznatkem je i to, že jakákoliv malá úprava vstupního řetězce může naprosto změnit výstupný hash. Kdybychom například zahashovali řetězec "Hello World" pomocí algoritmu SHA-256, dostali bychom tento výstup:
+    \\ \\
+    \centerline{\textit{a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e}}
+    \\ \\
+    Kdybychom tento řetězec však jenom lehce upravili např. přepsáním velkých písmen na malá a znovu bychom ho zahashovali, dostali bychom zcela jiný výstup: 
+    \\ \\
+    \centerline{\textit{b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9}}
+    \\ \\
+    Jelikož hashovací algoritmy jsou pouze jednosměrné, neexistuje žádný lepší způsob jak zjistit klíč pro daný hash než prosté zkoušení hashování náhodných řetězců a porovnávání výsledných hashů s hashem cílovým. Hashovací funkce mívají ale tolik možných výstupů, že prostým hádáním náhodných řetězců je téměř nemožné najít správný klíč pro daný hash. Z těchto důvodů jsou hashovací funkce běžně používány pro kryptografické účely, jako je ukládání hesel, ověřování integrity dat a mnoho dalšího.
+
+\subsection{Blockchain}
+    Jak už víme, blockchain je jakási databáze transakcí. Důležitá je pro nás však její struktura. Transakce v blockchainu jsou totiž uzavírány do tzv. bloků. Tyto bloky se identifikují pomocí jejich hashe, vygenerovaným kryptografickým algoritmem SHA256. Každý blok zároveň obsahuje i hash předchozího neboli rodičovského bloku, což vytváří jakýsi řetězec. Zde přichází nejdůležitější vlastnost této datové struktury. Pokud jakkoliv změníte jakýkoliv blok v blockchainu, změní se i jeho hash, což znamená, že následující blok, který odkazuje na již neplatný starý hash, bude vyřazen z blockchainu a s ním i všechny na něj navazující bloky. Jedinou možností jak upravit blok v blockchainu je tedy upravit i všechny na něj navazující bloky jeden po druhém. \cite{blockchain} 
+
+    \begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.55]{blockchain.png}
+    \caption[\url{https://developer.bitcoin.org/devguide/block\_chain.html}]{Blockchain}
+    \end{figure}
+
+    \subsubsection{Double spending}
+    V tradičním světě u hotovosti není možné (resp. lehké) klonovat fyzické objekty. Tedy je těžké naklonovat bankovku. Obchodník (a ostatní držitelé měny) mají proto jistotu, že jakmile kupec dá svoji bankovku někomu jinému, už ji sám nemá. U bankovních převodů je prostředníkem banka; banka také jako centrální bod ručí za to, že pokud peníze člověk odešle z účtu, nebude je moci poslat znovu. Centrální bod ale u Bitcoinu z mnoha důvodů nechceme. \cite{alzaTransakce}
+
+    Této zranitelnosti by někdo mohl využít pro tzv. problém dvojí útraty. Řekněme, že kupec vytvoří transakci, která z jeho účtu A převede peníze na účet obchodníka B. Obchodník vidí, že má prostředky na účtu, a udělá odpovídající protiplnění (například kupci prodá cihlu zlata). Kupec vezme cihlu, odjede pryč a vytvoří jinou transakci, která ty samé peníze z účtu A převádí na kupcův jiný účet C. Která z těch transakcí je správná? Ta první? Ta druhá? Žádná? Co když obě vytvoří ve stejný čas a každou z transakcí pošle do jiné části sítě? Samotné distribuované databáze na toto nemají odpověď, tento stav není definovaný. \cite{alzaTransakce}
+
+    \subsubsection{Proof of work}
+    Zbývá nám tedy vyřešit jeden velký problém, také přezdívaný jako problém byzantských generálů. Jak zajistit, aby se všechny uzly v bitcoinové síti shodly na jednom stejném blockchainu? \cite{Pritzker24}
+
+    Elegantním a velmi efektivím řešením na tuto otázku se ukázal být právě proof of work neboli důkaz práce. Principem tohoto řešení je záměrné ztížení vytváření nových bloků do blockchainu. Nyní, když někdo bude chtít přidat nový blok do blockchainu, bude muset vynaložit práci, která bude energeticky a časově náročná. Když tedy nastane situace, kdy by dvě části sítě měly odlišné blockchainy, jedna část sítě se jednoduše přizpůsobí té druhé s delším blockchainem, tedy s blockchainem, do kterého bylo vynaloženo více práce. \cite{Pritzker29}
+
+    Jak se ale dá tohoto mechanismu dosáhnout a jakým způsobem to dělá Bitcoin? Co kdybyste pro vytvoření bloku museli vyřešit komplexní matematický problém, který je navržen tak, aby bylo složité ho vyřešit, ale jednoduché ověřit správnost jeho řešení? Toto řešení poté zahrnete do bloku a nasdílíte ho i do zbytku sítě, aby si ho mohl zahrnout do svého blockchainu. Přesně to dělá i Bitcoin. Abyste mohli přidat nový blok do blockchainu, musíte najít číslo (také nazývané nonce), které když přidáte na konec bloku, který následně zahashujete, vyprodukuje hash o menší hodnotě, než je předem stanovené cílové číslo. A jelikož hashovací algoritmy nemají žádnou inverzní funkci, neexistuje žádný lepší způsob než prosté zkoušení hashování náhodných čísel, dokud nenajdete to správné. Tento postup je velmi pomalý a energeticky náročný. Pro zbytek sítě je pak ale velmi jednoduché ověřit si platnost nonce pouhým zahashováním bloku spolu s touto noncí. \cite{mining}
+    
+    \subsubsection{Mining}
+    Protože tvorba nových bloků je tak časově a energeticky náročná, řešitelé těchto matematických problémů dostanou za svoji práci odměnu ve výši několika Bitcoinů. Těmto lidem se proto říká těžaři. Těžením Bitcoinů se však zvyšuje i jejich celkový počet, což by z dlouhodobého hlediska mohlo vést k inflaci. Odměna, kterou za vytěžení bloku dostanete, se proto cca každé 4 roky (přesněji každých 210 000 bloků) snižuje. Složitost vyřešení problému potřebného pro vytěžení bloku je zároveň aktivně upravována podle počtu těžařů a výkonu jejich počítačů tak, aby vytěžení jednoho bloku trvalo přibližně 10 minut. V roce 2009 jste tak za vytěžení bloku dostali 50 Bitcoinů, v roce 2012 25 Bitcoinů a momentálně v roce 2024 6.25 Bitcoinů. Je odhadováno, že takto se odměna bude snižovat až do roku 2140, kdy bude vytěžen poslední Bitcoin a jeho celkový počet se tedy zastaví na 21 milionech.
+
+    Co se ovšem bude dít poté? Proof of work spojený s vytvářením nových bloků je pro fungování Bitcoinu naprosto vitální. Znamená to tedy, že až bude vytěžen poslední Bitcoin, těžaři už nebudou mít důvod dál pokračovat ve své činnosti a Bitcoin tak skončí? Ne. Těžaři si totiž vydělávají i na poplatcích za transakce obsažené v bloku. Dá se ale předpokládat, že tyto poplatky budou časem stoupat. \cite{mining}
+
+    Když se nyní vrátíme k problému dvojí útraty, zjistíme, že jsme ho díky principu důkazu práce vyřešili. Kdyby se totiž nějaký útočník pokusil vytvořit dvě transakce, které by utrácely ty samé peníze, a odeslal by je v jeden moment do různých částí sítě, nějakou dobu by tyto části měly rozdílné blockchainy, dříve nebo později by se ale jedna z těchto částí podřídila té, která má delší blockchain, a platila by tak pouze jedna z odeslaných transakcí. Útočník by se sice mohl pokusit těžit paralelní bloky rychleji než zbytek sítě, časem by ale na výkon zbytku sítě zkrátka nevystačil, závod by prohrál a všechna jeho drahá energie investovaná do těžby bloků by přišla vniveč. V případě dvojího utracení tedy blockchain nezaručuje, která z transakcí bude nakonec ta správná, ale zaručuje, že to bude vždy jen jedna z nich a všichni budou vědět, která to je. \cite{alzaTransakce}
+
+    V začátcích Bitcoinu byla obtížnost těžby velmi jednoduchá a k těžbě vám tak stačil i pouhý procesor ve vašem počítači. Tímto způsobem ostatně první bloky těžil i samotný Satoshi Nakamoto. Postupem času ale težaři zjistili, že s pomocí specializovaného softwaru se dá mnohem efektivněji těžit i na grafických kartách. Toto také na jistou dobu zapříčinilo poměrně velký nárust cen grafických karet, které těžaři ve velkém vykupovali. S větším výpočetním výkonem sítě se ale samožřejmě zvedla i obtížnost těžby, kvůli čemuž všichni, kdo do této doby používali k těžbě běžný procesor, přestali vydělávat, a s těžbou tak skončili. Nakonec ale přišel dosavadně nejefektivnější způsob těžby Bitcoinů, který odrovnal i grafické karty. Tímto způsobem se ukázaly být tzv. ASICy (z anglického Application Specific Integrated Circuit). Jedná se o hardwarové počítačové čipy, které jsou navrženy k vykonávání pouze jedné funkce, v případě Bitcoinu je touto funkcí počítání algoritmu SHA-256. \cite{Pritzker66-67}
+
+    \subsubsection{51\% attack}
+    Existuje teoretická situace, kdy by jeden člověk či skupina lidí měli více jak 50\% výkonu (hash ratu) celé sítě, a byli by tak schopni vytvářet nové bloky rychleji než zbytek sítě. V takovém případě by tato skupina dokázala převzít téměř kompletní kontrolu nad danou měnou, protože by byli schopni vyprodukovat delší blockchain, což by, jak už víme, vedlo k přijetí tohoto blockchainu i zbytkem sítě. Díky tomu by útočníci byli schopni zpětně upravovat blockchain, a měli by tak možnost např. provést dvojí útratu či reklamovat či nepřijímat transakce. I přes to by ale útočníci stále nemohli utrácet cizí peníze díky principnu digitálních podpisů. \cite{Pritzker70}
+
+    Tento útok je u větších kryptoměn vpodstatě nereálný a jeho uskutečnění by bylo nejen velmi nákladné, ale i velmi jednoduše dostopovatelné. Během útoku byste totiž spotřebovávali energii asi jako středně velká země a museli byste si nakoupit počítačový hardware za miliony dolarů. \cite{Pritzker69} Např. u Bitcoinu by vás takový útok stál na hodinu asi 2 016 402 USD a váš hardware by musel mít hash rate okolo 551 899 * $10^{15}$ H/s. U menších kryptoměn je ale riziko tohoto útoku mnohem větší. Bylo mnoho případů, kdy burzy přišly o nemalé částky peněz, protože nějaká z kryptoměn, kterou nejspíše neměly vůbec nabízet, se stala obětí 51\% útoku, a útočník tak byl schopen provést dvojí útratu. \cite{Pritzker70}

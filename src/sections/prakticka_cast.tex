@@ -1,0 +1,82 @@
+\newpage
+
+\section{Praktická část}
+
+\subsection{Vygenerování papírové peněženky}
+    Správné vygenerování naší papírové peněženky je nejzásadnějším krokem pro naši budoucí bezpečnost. Při tomto kroku je důležité dávat pozor na dva hlavní faktory: jaký nástroj použiju pro vygenerování peněženky a na jakém operačním systému budu celý proces dělat. Pro vygenerování mé peněženky jsem si zvolil webový nástroj \url{https://www.bitaddress.org/}, a to hned z několika důvodů. Prvním důvodem je, že tento nástroj je plně open-source, což dává celému nástroji mnohem větší důvěryhodnost. \cite{bitaddressIndexPage} Zároveň mi to dává možnost si jeho kód stáhnout a používat ho lokálně na mém počítači bez připojení k internetu, čímž zabráním případnému pokusu nástroje o uložení mého privátního klíče. Tento nástroj navíc pro snížení předvídatelnosti využívá k vygenerování vašich klíčů např. pohyb vaší myši. \cite{bitaddressWiki} Jako operační systém je obecně doporučeno použít nějakou čerstvě nainstalovanou Linuxovou distribuci jako např. Ubuntu, Debian, Fedora či jiné, a to kvůli snížení šance napadění malwarem. Já osobně jsem si zvolil Debian-based distribuci Tails. Tato distribuce je totiž zaměřena právě na bezpečnost, soukromí a anonymitu uživatele. Celý tento operační systém je schopen kompletně fungovat z pouhého USB flash disku. Po vypnutí počítače se navíc celý tento systém uvede do původního stavu a nezanechá za sebou žádné stopy. Tails totiž nikdy nezapisuje žádná data na hard disk počítače (pokud si to tak sami nenastavíte) a vše ukládá pouze do operační paměti, která se po vypnutí systému kompletně smaže. Tails má zároveň předinstalovaných mnoho nástrojů, které jsou určeny pro zvýšení uživatelského soukromí, jako např. emailový klient Thunderbird či internetový prohlížeč Tor, skrze který Tails vede veškerou internetovou komunikaci. \cite{howTailsWorks} Tails je sice bezpečnější než většina operačních systémů, jak sám ale uvádí, Tails není magie. Nikdy vám nemůže zaručit 100\% ochranu, a to obvzlášť pokud budete neopatrní a budete brát bezpečí za samozřejmost. \cite{tailsInstallPage}
+
+    Jak tedy naši papírovou peněženku vygenerovat? Peněženku budeme generovat přes již zmíněný nástroj \url{https://www.bitaddress.org/}. Jelikož ho ale chceme používat bez připojení k internetu, budeme si muset stáhnout jeho zazipovaný zdrojový kód z tohoto github repozitáře: \url{https://github.com/pointbiz/bitaddress.org/tree/master}. Tuto složku poté zkopírujme na nějaký externí disk, abychom ho v budoucnu mohli přemístit na náš nový, čerstvě nainstalovaný systém. Ten ale samozřejmě musíme nejdřív nainstalovat. V případě, že jste si vybrali právě Linux Tails tak jako já, doporučuji podívat se na jeho oficiální stránky \url{https://tails.net/install/index.en.html}, kde je přesně popsaný postup celé instalace. Rád bych také zmínil, že není přímo nutné, abyste si nainstalovali právě Linuxový systém. Podstatou čerstvé instalace je hlavně to, abychom měli čistý systém bez malwaru. Klidně byste si tak mohli nainstalovat třeba i Windows. I přesto má ale Linux své výhody, které by stálo za to vzít v potaz. Jednou z těchto výhod je např. to, že Linux využívá mnohem menší procento lidí než jiné operační systémy. Hackerům a programátorům se tak mnohem více vyplatí psát malwary určené na operační systémy, jako je Windows či MacOS. Používáním Linuxu se tak výrazně snižuje šance, že vás nějaký malware napadne. Když máte nainstalovaný svůj nový systém, můžete přejít ke generování peněženky. Ujistěte se, že máte vypnuté připojení k internetu (nejlépe aby toho počítač fyzicky nebyl vůbec schopen) a zkopírujte ze svého externího disku složku se zdrojovým kódem nástroje do svého nového systému. Ve složce byste měli najít soubor "\textit{bitaddress.org.html}". Když tento soubor otevřete, měl by se vám otevřít ve vašem webovém prohlížeči. To, zda skutečně používáte nástroj lokálně na vašem počítači, a ne jeho on-line verzi, můžete poznat podle jeho URL cesty.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{resources/tails_bitaddress_local_url.png}
+    \caption{URL adresa nástroje ve filesystému}
+\end{figure}
+    
+    Když nástroj prvně otevřete, budete muset nějakou dobu pohybovat myší, dokud nenaplníte 100\%. Váš pohyb myší totiž nástroj použije pro zvýšení náhody a tím i nepředvídatelnosti vašich klíčů. Poté, co toto dokončíte, se vám nabídne hned několik možností jak vygenerovat svou peněženku. My si samozřejmě vybereme možnost papírové peněženky. Od této chvíle už je to doopravdy jednoduché. Vybereme si, kolik peněženek chceme vygenerovat, zdali je chceme zašifrovat pomocí BIP38 a peněženku vygenerujeme.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{resources/bitaddress_settings.png}
+    \caption{Možnosti vygenerování peněženky}
+\end{figure}
+    V mém případě jsem si vygeneroval peněženku pouze jednu, bez zašifrování BIP38.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{resources/paper_wallet.png}
+    \caption{Vygenerovaná papírová peněženka}
+\end{figure}
+
+    Nyní, když máme peněženku vytvořenou, stačí nám ji už pouze vytisknout. Nejlepší by samozřejmě bylo, kdybyste tiskárnu zapojili USB kabelem přímo do vašeho počítače, abyste se nemuseli připojovat do žádné počítačové sítě, a mohli jste tak zůstat offline. V přípaďě, že ale nemáte jinou možnost, můžete se k tiskárně připojit i skrze např. vaši domácí síť. To na Linuxu uděláte takto: otevřete nastavení a klikněte na možnost tiskáren.
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.9\linewidth]{resources/tails_settings.png}
+        \caption{Nastavení tiskárny na Linuxu Tails}
+    \end{figure}
+    Klikněte na možnost přidání tiskárny a počkejte, než nějakou systém ve vaší síti najde. Poté pouze vyberte, jakou tiskárnu chcete využít, a můžete přejít k samotnému tisku.
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.9\linewidth]{resources/tails_printer.png}
+        \caption{Hledání tiskáren v síti}
+    \end{figure}
+
+\subsection{Transakce}
+    Pro vytvoření transakce budete muset buď sweepnout, nebo importovat váš privátní klíč do nějaké softwarové peněženky. Jaký je mezi tím ale rozdíl? Sweep znamená, že softwarové peněžence dáte váš privátní klíč a ona poté z vaší adresy pošle všechny Bitcoiny na nově vytvořenou adresu. Import na rozdíl od toho pouze vezme váš privátní klíč a bude spravovat přímo vaši originální adresu. Obecně je doporučován spíše sweep nežli import. Pokud ale ještě v budoucnu plánujete obdržet nějaké Bitcoiny na vaši původní adresu, můžete zvolit import.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{resources/new_wallet.png}
+        \caption{Možné typy peněženky}
+    \end{figure}
+
+    Já osobně jsem se rozhodl pro sweep, který udělám v desktopové peněžence Elektrum. Po spuštění se vás Elektrum nejdříve zeptá na název, kterým chcete peněženku pojmenovat. Poté se vás zeptá na typ peněženky, který chcete vytvořit. Mezi možnostmi je i již zmíněný import. My chceme ale provést sweep, a proto vybereme možnost "standart wallet"
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{resources/wallet_type.png}
+        \caption{Možnost vygenerování nového seedu}
+    \end{figure}
+
+    Poté se nás Elektrum zeptá, zdali chceme peněženku vytvořit z již existujícího seedu, nebo jestli chceme vytvořit nový seed. Pokud máte seed některé vaší starší peněženky, do které byste chtěli vaši paper walletu sweepnout, samozřejmě to můžete udělat. Já ale takovou peněženku nemám, a proto zvolím možnost vytvoření nového seedu. Vygenerovaný seed si někam zapište, Elektrum ho po vás bude chtít v dalším kroku ověřit jeho kompletním přepsáním.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{resources/wallet_seed.png}
+        \caption{Vygenerovaný seed}
+    \end{figure}
+
+    Poslední a asi nejdůležitější krok při vytváření nové peněženky je její zašifrování. Ujistěte se, že heslo, pod kterým peněženku zašifrujete, bude dost dlouhé a bude obsahovat číslice, velká písmena a nejlépe i nějaké speciální znaky.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{resources/wallet_password.png}
+        \caption{Zašifrování peněženky}
+    \end{figure}
+
+    Když máte peněženku vytvořenou, můžete konečně přejít k finálnímu kroku, sweep. K této funkci se dostanete přes: Wallet menu -> Private Keys -> Sweep. Do textového pole poté pouze přepište váš privátní klíč a celou akci potvrďte.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{resources/wallet_sweep.png}
+        \caption{Sweep}
+    \end{figure}
